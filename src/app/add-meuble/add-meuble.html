@@ -1,0 +1,78 @@
+<div class="container">
+  <div>
+    <h2>Ajouter un Meuble :</h2>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="addmeuble()" novalidate>
+    <!-- ID meuble -->
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID meuble</label>
+      <input type="text" [(ngModel)]="newmeuble.idmeuble" name="idmeuble" class="form-control"
+             required minlength="1">
+      <div *ngIf="f.submitted && f.controls['idmeuble']?.invalid" class="text-danger">
+        ID meuble est obligatoire.
+      </div>
+    </div>
+
+    <!-- Nom meuble -->
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom meuble</label>
+      <input type="text" [(ngModel)]="newmeuble.nommeuble" name="nommeuble" class="form-control"
+             required minlength="3">
+      <div *ngIf="f.submitted && f.controls['nommeuble']?.invalid" class="text-danger">
+        Le nom doit contenir au moins 3 caractères.
+      </div>
+    </div>
+
+<!-- Description -->
+<div class="col-sm-6 col-md-6 col-lg-6">
+  <label>Description</label>
+  <input type="text" [(ngModel)]="newmeuble.description" name="description" class="form-control"
+         required minlength="5">
+  <div *ngIf="f.submitted && f.controls['description']?.invalid" class="text-danger">
+    La description doit contenir au moins 5 caractères.
+  </div>
+</div>
+
+
+    <!-- Prix -->
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Prix (DT)</label>
+      <input type="number" [(ngModel)]="newmeuble.prix" name="prix" class="form-control"
+             required min="1">
+      <div *ngIf="f.submitted && f.controls['prix']?.invalid" class="text-danger">
+        Le prix doit être supérieur à 0.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="col-sm-6 col-md-6 col-lg-6">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="newmeuble.email" name="email" class="form-control"
+             required email>
+      <div *ngIf="f.submitted && f.controls['email']?.invalid" class="text-danger">
+        Entrez un email valide.
+      </div>
+    </div>
+
+    <!-- Materiau -->
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Matériau</label>
+      <select class="form-control form-control-lg"
+              id="idmateriau" name="idmateriau"
+              [(ngModel)]="newidmateriau"
+              required>
+        @for(cat of materiaus; track cat.idmateriau) {
+          <option [value]="cat.idmateriau">{{cat.nommateriau}}</option>
+        }
+      </select>
+      <div *ngIf="f.submitted && f.controls['idmateriau']?.invalid" class="text-danger">
+        Le matériau est obligatoire.
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="submit" [disabled]="f.invalid" class="btn btn-success">Ajouter</button>
+    </div>
+  </form>
+</div>
